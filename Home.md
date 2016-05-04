@@ -1,6 +1,6 @@
-1. [What is CD2T-100?](#what)
+1. [What is CD2T-100?](#what-is-CD2T-100)
 2. [Architecture](#architecture)
-3. [Instruction Set](#instruction)
+3. [Instruction Set](#instruction-set)
 
 ## What is CD2T-100?
 CD2T-100 is a processor architecture emulator inspired by TIS-100. The emulator consists of an arbitrary number of processor nodes (computation units) that execute instructions in a parallel manner.
