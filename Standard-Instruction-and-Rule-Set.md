@@ -118,6 +118,11 @@ Moves values between registers or ports.
 
   Stores `X` in the first slot of `R`.
 
+
+* `MOV X:NUMBER WP:WRITE_PORT`
+
+   Writes `X` to `WP`.
+
 ## Multi-value Instructions
 ## Register-as-Storage Instructions
 ### PUSH
