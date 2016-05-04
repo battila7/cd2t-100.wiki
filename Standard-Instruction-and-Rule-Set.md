@@ -150,7 +150,7 @@ Pops a number off from the top of the stack. If the stack is empty does nothing.
 ### CLRSTACK
 Clears the stack.
 #### Source code
-[ClearStack.groovy](../blob/master/cd2t-100-sirs/src/main/resources/groovy/ClearStack.groovy)
+[ClrStack.groovy](../blob/master/cd2t-100-sirs/src/main/resources/groovy/ClrStack.groovy)
 #### Overloads
 * `CLRSTACK <STACKPTR>`
    
