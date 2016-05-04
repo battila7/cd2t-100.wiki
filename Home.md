@@ -34,7 +34,7 @@ The original TIS-100 instructions and some (actually tons of) new ones form the 
 
 This set includes special instructions too that are tightly coupled with appropriate registers. One example is the `PUSH` instruction which requires the presence of a single-value `STACKPTR` and a multi-value `STACK` register.
 
-You can find detailed information about the SIRS at here.
+You can find detailed information about the SIRS at [here](Standard Instruction and Rule Set).
 
 ### Custom Instructions
 User implemented instructions are called *Custom Instructions*. Custom Instructions can be written in Groovy (currently supported version is `2.4.6`). Groovy codes get loaded and evaluated at runtime therefore the instruction set can be extended at any time. However opcode overriding is not supported, loading multiple instructions with the same opcode is not legal.
