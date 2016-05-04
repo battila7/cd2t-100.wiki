@@ -28,6 +28,16 @@
    * [NOP](#nop)
 1. Rules 
 
+## Notation
+When discussing overloads the first word is always the opcode. The operands are specified in an `X:Y` form where X is a name for the operand to make it easier to describe the overloads behaviour and `Y` is the type of the operand. The possible types are the following:
+* `NUMBER` - an integer number
+* `REGISTER` - a single-value or multi-value register
+* `READ_PORT` - a readable Communication Port
+* `WRITE_PORT` - a writeable Communication Port
+* `LABEL` - a label
+
+Implicit parameters are enclosed by `<` and `>` characters. Implicit parameters are automatically passed to the instructions. Mostly implicit parameters are registers. If the demanded implicit parameter cannot be passed to the instruction (for example when there's an attempt to use `PUSH` on a node without a `STACK` register) then the source code will not be executed.
+
 ## Single-value Instructions
 ### ADD 
 Performs an addition on its operands.
