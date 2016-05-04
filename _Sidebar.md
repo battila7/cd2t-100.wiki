@@ -6,3 +6,4 @@
   * [Register-as-Storage Instructions](Standard Instruction and Rule Set#register-as-storage-instructions)
   * [Miscellaneous Instructions](Standard Instruction and Rule Set#miscellaneous-instructions)
   * [Rules](Standard Instruction and Rule Set#rules)
+* [Custom Instruction Guidelines](Custom Instruction Guidelines)
