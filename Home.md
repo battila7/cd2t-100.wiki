@@ -1,6 +1,11 @@
-CD2T-100 is a processor architecture emulator inspired by TIS-100. The emulator consists of an arbitrary number of processor nodes (computation units) that execute instructions in a parallel manner. 
+1. [What is CD2T-100?](#what)
+2. [Architecture](#architecture)
+3. [Instruction Set](#instruction)
 
-## The Architecture
+## What is CD2T-100?
+CD2T-100 is a processor architecture emulator inspired by TIS-100. The emulator consists of an arbitrary number of processor nodes (computation units) that execute instructions in a parallel manner.
+
+## Architecture
 ### Execution Model
 The parallel execution is actually a serial execution model that looks like real parallel execution from the user's point of view. Each time the emulator receives a clock signal communication ports between the nodes are stepped. After the ports have been stepped it's time for a node execution cycle. Starting from the first node, each node is stepped only one at a time. After the last node's just completed its cycle the emulator publishes the execution data (port, register and instruction pointer values). 
 
@@ -21,7 +26,9 @@ Multiple nodes make no sense without a data sharing facility between them. That'
 ### Instruction Timings
 By default all instructions execute in one cycle. However an instruction is only executed if all of it's read dependencies are fulfilled. In other words, a node only execute its current instruction if all the data needed by the instruction is present. The same applies for write operation. Execution only proceeds to the next instruction if the node's all CPs are empty. 
 
-## Features
+## Instruction Set
+CD2T-100 does not have a fixed instruction set, but is able to execute instructions written is Groovy. The most fundamental instructions are shipped within the Standard Instruction and Rule Set but you can replace instructions in the SIRS with your own implementations. 
+ 
 ### Standard Instruction and Rule Set
 The original TIS-100 instructions and some (actually tons of) new ones form the Standard Instruction and Rule Set (SIRS) along with some preprocessor rules. The SIRS includes instructions for multi-value register operations together with their single-value counterparts. The aim of the SIRS is to provide a general-purpose reference instruction set for the Computation Units.
 
@@ -30,13 +37,14 @@ This set includes special instructions too that are tightly coupled with appropr
 You can find detailed information about the SIRS at here.
 
 ### Custom Instructions
-CD2T-100 does not have a fixed instruction set, even instructions in the SIRS can be replaced or modified. Custom instructions can be freely implemented in Groovy and have a great control over a processor node. 
+User implemented instructions are called *Custom Instructions*. Custom Instructions can be written in Groovy (currently supported version is `2.4.6`). Groovy codes get loaded and evaluated at runtime therefore the instruction set can be extended at any time. However opcode overriding is not supported, loading multiple instructions with the same opcode is not legal.
 
-For more information about custom instructions, see the Custom Instruction Guidelines page.
+For more information about custom instructions and how to write them please refer to the Custom Instruction Guidelines.
 
 ### Preprocessor Rules
-The behaviour of instructions can be modified runtime with preprocessor rules. These are emulator-global (not node-local) variables making custom instructions even more powerful.
+The behaviour of instructions can be modified runtime with Preprocessor Rules. These are emulator-global (not node-local) constants making instructions even more powerful and flexible.
 
-It's worth mentioning that rules cannot be added to CD2T-100. They must be declared as required by the instructions. 
+Preprocessor Rules must be placed at the beginning of the source code (any node can contain PRs). If a node redeclares a rule then the value processed last will be passed to the instructions. However processing order is undefined so redeclaration should be avoided.
 
-Please check out the SIRS for more information about rules used by the standard instructions.
+It's worth mentioning that rules cannot be added to CD2T-100. They must be declared as required by the instructions. Missing rules prevent the running. 
+
