@@ -39,7 +39,7 @@ You can find detailed information about the SIRS at [here](Standard Instruction 
 ### Custom Instructions
 User implemented instructions are called *Custom Instructions*. Custom Instructions can be written in Groovy (currently supported version is `2.4.6`). Groovy codes get loaded and evaluated at runtime therefore the instruction set can be extended at any time. However opcode overriding is not supported, loading multiple instructions with the same opcode is not legal.
 
-For more information about custom instructions and how to write them please refer to the Custom Instruction Guidelines.
+For more information about custom instructions and how to write them please refer to the [Custom Instruction Guidelines](Custom Instruction Guidelines).
 
 ### Preprocessor Rules
 The behaviour of instructions can be modified runtime with Preprocessor Rules. These are emulator-global (not node-local) constants making instructions even more powerful and flexible.
