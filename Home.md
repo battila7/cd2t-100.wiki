@@ -1,4 +1,4 @@
-1. [What is CD2T-100?](#what-is-CD2T-100)
+1. [What is CD2T-100?](#what-is-cd2t-100)
 2. [Architecture](#architecture)
 3. [Instruction Set](#instruction-set)
 
