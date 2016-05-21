@@ -7,7 +7,13 @@
    * [NEG](#neg)
    * [MOV](#mov)
    
-1. Multi-value Instructions
+1. [Multi-value Instructions](#multi-value-instructions)
+   * [MADD](#madd)
+   * [MSUB](#msub)
+   * [MINC](#minc)
+   * [MDEC](#mdec)
+   * [MNEG](#mneg)
+
 1. [Register-as-Storage Instructions](#register-as-storage-instructions)
    * [PUSH](#push)
    * [POP](#Pop)
@@ -17,6 +23,7 @@
    * [CLRQ](#clrq)
    * [GET](#get)
    * [SET](#set)
+
 1. [Jumps](#jumps)
    * [JMP](#jmp)
    * [JRO](#jro)
@@ -24,8 +31,10 @@
    * [JNZ](#jnz)
    * [JLZ](#jlz)
    * [JGZ](#jgz)
+
 1. [Miscellaneous Instructions](#miscellaneous-instructions)
    * [NOP](#nop)
+
 1. Rules 
 
 ## Notation
@@ -124,6 +133,67 @@ Moves values between registers or ports.
    Writes `X` to `WP`.
 
 ## Multi-value Instructions
+### MADD 
+Performs an addition on its operands. Supports multi-value registers.
+#### Source code
+[Madd.groovy](../blob/master/cd2t-100-sirs/src/main/resources/groovy/Madd.groovy)
+#### Overloads
+* `MADD X:NUMBER R:REGISTER`
+
+   Adds `X` to the value of `R`'s each slot.
+* `MADD R1:REGISTER R2:REGISTER`
+
+   Adds the value stored in the first slot of `R1` to the value of `R2`'s each slot.
+
+----
+
+### MSUB
+Performs a subtraction on its operands. Supports multi-value registers.
+#### Source code
+[Msub.groovy](../blob/master/cd2t-100-sirs/src/main/resources/groovy/Msub.groovy)
+#### Overloads
+* `SUB X:NUMBER R:REGISTER`
+   
+   Subtracts `X` from the value of `R`'s each slot.
+
+* `SUB R1:REGISTER R2:REGISTER`
+   
+   Subtracts the value stored in the first slot of `R1` from the value of `R2`'s each slot.
+
+----
+
+### MINC
+Increases its operand by one. Supports multi-value registers.
+#### Source code
+[Minc.groovy](../blob/master/cd2t-100-sirs/src/main/resources/groovy/Minc.groovy)
+#### Overloads
+* `MINC R:REGISTER`
+   
+   Increases the value stored in each slot of `R` by one. The same as `MADD 1 R`.
+
+----
+
+### MDEC
+Decreases its operand by one. Supports multi-value registers.
+#### Source code
+[Mdec.groovy](../blob/master/cd2t-100-sirs/src/main/resources/groovy/Mdec.groovy)
+#### Overloads
+* `MDEC R:REGISTER`
+   
+   Decreases the value stored in each slot of `R` by one. The same as `MSUB 1 R`.
+
+----
+
+### MNEG
+Performs a negation on its operand. Supports multi-value registers.
+#### Source code
+[Mneg.groovy](../blob/master/cd2t-100-sirs/src/main/resources/groovy/Mneg.groovy)
+#### Overloads
+* `MNEG R:REGISTER`
+   
+   Negates the value stored in each slot of `R`.
+
+
 ## Register-as-Storage Instructions
 ### PUSH
 Pushes a number to the top of the stack. If the stack is full does nothing.
